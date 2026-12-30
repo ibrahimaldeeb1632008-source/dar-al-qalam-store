@@ -134,6 +134,46 @@ export default async (req) => {
     return json({ ok: true, orderId: order.id, links, missing, wa, waText, days, uses });
   }
 
+  if (action === "uploadStart") {
+    const slug = String(body.slug || "");
+    if (!/^[a-z0-9-]{2,40}$/.test(slug)) return json({ error: "bad_slug" }, 400);
+    const chunks = getStore("chunks");
+    await chunks.setJSON(slug + ".meta.json", { slug, total: parseInt(body.total, 10) || 0, createdAt: new Date().toISOString() });
+    return json({ ok: true, slug });
+  }
+
+  if (action === "uploadChunk") {
+    const slug = String(body.slug || "");
+    if (!/^[a-z0-9-]{2,40}$/.test(slug)) return json({ error: "bad_slug" }, 400);
+    const idx = parseInt(body.index, 10);
+    const b64 = String(body.dataBase64 || "").replace(/^data:[^,]+,/, "");
+    if (!b64 || !(idx >= 0)) return json({ error: "bad_chunk" }, 400);
+    const chunks = getStore("chunks");
+    const buf = Buffer.from(b64, "base64");
+    await chunks.set(slug + "." + idx, buf, { metadata: { contentType: "application/octet-stream" } });
+    return json({ ok: true, slug, index: idx, bytes: buf.byteLength });
+  }
+
+  if (action === "uploadFinish") {
+    const slug = String(body.slug || "");
+    if (!/^[a-z0-9-]{2,40}$/.test(slug)) return json({ error: "bad_slug" }, 400);
+    const chunks = getStore("chunks");
+    const meta = await chunks.get(slug + ".meta.json", { type: "json" });
+    const total = meta && meta.total ? meta.total : 0;
+    if (!total) return json({ error: "no_meta" }, 400);
+    const parts = [];
+    for (let i = 0; i < total; i++) {
+      const buf = await chunks.get(slug + "." + i, { type: "arrayBuffer" });
+      if (!buf) return json({ error: "missing_chunk", index: i }, 400);
+      parts.push(Buffer.from(buf));
+    }
+    const bytes = Buffer.concat(parts);
+    const books = getStore("books");
+    await books.set(slug + ".pdf", bytes, { metadata: { contentType: "application/pdf", uploadedAt: new Date().toISOString() } });
+    for (let i = 0; i < total; i++) { try { await chunks.delete(slug + "." + i); } catch (e) {} }
+    return json({ ok: true, slug, bytes: bytes.byteLength });
+  }
+
   if (action === "upload") {
     const slug = String(body.slug || "");
     if (!/^[a-z0-9-]{2,40}$/.test(slug)) return json({ error: "bad_slug" }, 400);
