@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار القلم — متجر كتب عربية</title>
+<meta name="description" content="دار القلم: متجر كتب عربية إلكترونية في التفسير والعلوم الشرعية واللغات والبرمجة والتلوين. اطلب على واتساب، والدفع فودافون كاش على 01004796054.">
+<meta name="theme-color" content="#07070a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="دار القلم">
+<meta property="og:title" content="دار القلم — متجر كتب عربية">
+<meta property="og:description" content="كتب عربية إلكترونية بصيغة PDF: تفسير وعلوم شرعية، لغات، برمجة، سكربتات، وتلوين.">
+<meta property="og:image" content="covers/cover-qabl-alkhalq.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/amiri-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/kufi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+
+<a class="skip" href="#books">تخطَّ إلى الكتب</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="index.html" aria-label="دار القلم — الصفحة الرئيسية">
+      <span class="mark-orn" aria-hidden="true">
+        <svg viewBox="0 0 28 28"><rect x="8" y="8" width="12" height="12" transform="rotate(45 14 14)" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.1" fill="currentColor"/></svg>
+      </span>
+      <span class="mark-txt">دار القلم</span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="books.html">كل الكتب</a>
+      <a href="#bundles">الباقات</a>
+      <a href="#cats">الأقسام</a>
+      <a href="about.html">عن الدار</a>
+      <a class="nav-cart" href="cart.html">السلة <span class="badge" data-cart-count hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-in">
+      <p class="kicker">دار نشر عربية</p>
+      <h1 class="wordmark">دار القلم</h1>
+      <div class="rule" aria-hidden="true">
+        <svg viewBox="0 0 28 28"><rect x="8" y="8" width="12" height="12" transform="rotate(45 14 14)" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="14" r="2" fill="currentColor"/></svg>
+      </div>
+      <p class="tagline">كتب عربية في التفسير والعلوم الشرعية، وتعلم اللغات، والبرمجة، والسكربتات، وكتب التلوين — إلكترونية بصيغة PDF، توصلك على واتساب.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#books">تصفّح الكتب</a>
+        <a class="btn btn-ghost" data-wa href="https://wa.me/201004796054" target="_blank" rel="noopener">اطلب على واتساب</a>
+      </div>
+      <p class="offer-band">الكتاب <strong data-single-price>100 ج.م</strong> — وكل كتاب إضافي <strong data-additional-price>50 ج.م</strong></p>
+    </div>
+  </section>
+
+  <section id="cats" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">الأقسام</h2>
+        <p class="sec-sub">ستة أقسام، وكل قسم بيكبر لوحده. اختار القسم تشوف كتبه.</p>
+      </div>
+      <div id="cat-grid" class="cat-grid"></div>
+    </div>
+  </section>
+
+  <section id="bundles" class="sec sec-bundles">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">الباقات</h2>
+        <p class="sec-sub">كل ما تاخد أكتر، الكتاب بيبقى أرخص. السلة بتحسبلك أرخص سعر لوحدها.</p>
+      </div>
+      <div id="bundle-grid" class="bundle-grid"></div>
+    </div>
+  </section>
+
+  <section id="books" class="sec sec-books">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title" id="books-title">المكتبة</h2>
+        <p class="sec-sub" id="books-sub">كل كتب الدار في مكان واحد. ابحث بالاسم، أو اختار قسم، أو أضف للسلة واطلب من صفحة الطلب.</p>
+      </div>
+
+      <div class="tools-bar">
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 4.5 4.5"/></svg>
+          <input id="q" class="search" type="search" placeholder="ابحث باسم الكتاب أو الموضوع" aria-label="ابحث باسم الكتاب أو الموضوع" autocomplete="off">
+        </div>
+        <div id="chips" class="chips" role="group" aria-label="أقسام الكتب"></div>
+      </div>
+
+      <p class="result-count"><span id="book-count">…</span></p>
+
+      <div id="book-grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>مفيش كتاب بالاسم ده في القسم ده. جرّب كلمة تانية أو اختار «كل الكتب».</p>
+
+      <noscript>
+        <p class="sec-sub">لعرض الكتب والأسعار فعّل الجافاسكريبت في المتصفح، أو اطلب مباشرة على واتساب:
+          <a href="https://wa.me/201004796054">01004796054</a>.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <section id="contact" class="sec contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">الطلب والدفع</h2>
+        <p class="sec-sub">الطلب مباشر: حط الكتب في السلة، ابعت الطلب على واتساب، حوّل على فودافون كاش، والملف يوصلك بعد التحويل.</p>
+        <p class="offer-band">الكتاب <strong data-single-price>100 ج.م</strong> — وكل كتاب إضافي <strong data-additional-price>50 ج.م</strong></p>
+      </div>
+      <div class="contact-grid">
+
+        <div class="panel">
+          <h3>واتساب</h3>
+          <p>ابعت اسم الكتاب أو الطلب كامل من صفحة السلة، وهنرد عليك ونبعتلك الملف.</p>
+          <div class="phone-row">
+            <span class="phone" data-whatsapp-display>0100 479 6054</span>
+            <a class="btn btn-gold" data-wa href="https://wa.me/201004796054" target="_blank" rel="noopener">افتح واتساب</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>فودافون كاش</h3>
+          <p>حوّل الإجمالي على الرقم ده، وابعت صورة التحويل على واتساب، والملف يوصلك على طول.</p>
+          <div class="phone-row">
+            <span class="phone" data-vodafone>01004796054</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-mark">دار القلم</p>
+  <p class="foot-note">© <span data-year>2026</span> دار القلم — كل الحقوق محفوظة.</p>
+  <div class="foot-links">
+    <a href="#books">الكتب</a>
+    <a href="about.html">عن الدار</a>
+    <a href="cart.html">السلة</a>
+    <a href="admin.html" class="foot-admin">صفحة الطلبات</a>
+    <a data-wa href="https://wa.me/201004796054" target="_blank" rel="noopener">واتساب</a>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

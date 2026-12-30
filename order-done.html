@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تم استلام الطلب — دار القلم</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="done">
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="index.html"><span class="mark-orn" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="8" y="8" width="12" height="12" transform="rotate(45 14 14)" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.1" fill="currentColor"/></svg></span><span class="mark-txt">دار القلم</span></a>
+    <nav class="nav"><a href="books.html">كل الكتب</a><a href="cart.html">السلة</a></nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="done-card">
+      <div class="done-mark" aria-hidden="true">✓</div>
+      <h1 class="page-title">وصلنا طلبك</h1>
+      <p class="page-sub">رقم الطلب: <strong id="done-id">—</strong></p>
+      <p class="page-sub">راجعنا صورة التحويل، وأول ما نتأكد هنبعتلك لينك تحميل الكتاب على واتساب — عادةً في نفس اليوم.</p>
+      <p class="page-sub">لو محتاج حاجة، كلمنا على واتساب <strong data-whatsapp-display>0100 479 6054</strong> وابعت رقم الطلب.</p>
+      <p style="margin-top:1.4rem"><a class="btn btn-gold" href="index.html#books">رجوع للمكتبة</a></p>
+    </div>
+  </div>
+</main>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var id = new URLSearchParams(location.search).get("id") || "";
+  var el = document.getElementById("done-id");
+  if (el) el.textContent = id || "—";
+})();
+</script>
+</body>
+</html>

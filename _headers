@@ -1,0 +1,8 @@
+/favicon.svg
+  Cache-Control: public, max-age=604800
+/assets/*
+  Cache-Control: public, max-age=604800
+/covers/*
+  Cache-Control: public, max-age=604800
+/catalog.json
+  Cache-Control: public, max-age=60

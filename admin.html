@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة الطلبات — دار القلم</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="admin">
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="index.html"><span class="mark-orn" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="8" y="8" width="12" height="12" transform="rotate(45 14 14)" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.1" fill="currentColor"/></svg></span><span class="mark-txt">دار القلم</span></a>
+    <nav class="nav"><a href="books.html">كل الكتب</a><a href="cart.html">السلة</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <h1 class="page-title">صفحة الطلبات</h1>
+      <p class="page-sub">كل الطلبات اللي وصلت، مع صورة التحويل. دوس «تم» بعد ما تتأكد من التحويل، واللينك بيتولّد جاهز.</p>
+    </div>
+
+    <form id="login" class="order-form" style="max-width:26rem">
+      <div class="field">
+        <label for="pw">كلمة السر</label>
+        <input id="pw" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-gold btn-full" type="submit">دخول</button>
+      <p class="hint" id="login-status"></p>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="admin-bar">
+        <button class="btn btn-ghost" type="button" id="refresh">تحديث</button>
+        <span class="hint" id="count"></span>
+      </div>
+      <div id="orders" class="orders"></div>
+
+      <details class="upload-box">
+        <summary>رفع ملف كتاب (PDF) للتحميل</summary>
+        <form id="upload-form" class="order-form">
+          <div class="field">
+            <label for="u-slug">مفتاح الكتاب (slug زي ما هو في catalog.json)</label>
+            <input id="u-slug" type="text" placeholder="python" required>
+          </div>
+          <div class="field">
+            <label for="u-file">ملف الـPDF</label>
+            <input id="u-file" type="file" accept="application/pdf" required>
+          </div>
+          <button class="btn btn-ghost btn-full" type="submit">ارفع</button>
+          <p class="hint" id="upload-status"></p>
+        </form>
+      </details>
+    </div>
+  </div>
+</main>
+
+<script src="assets/admin.js"></script>
+</body>
+</html>
