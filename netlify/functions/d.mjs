@@ -24,7 +24,7 @@ export default async (req, context) => {
 
   if (!t) return html("لينك غير صالح", "<h1>لينك غير صالح</h1><p>الرابط ناقص. اطلب لينك جديد من دار القلم.</p>", 400);
 
-  const tokens = getStore("tokens");
+  const tokens = getStore({ name: "tokens", consistency: "strong" });
   const rec = await tokens.get(`${t}.json`, { type: "json" });
 
   if (!rec) return html("لينك غير معروف", "<h1>اللينك مش معروف</h1><p>يمكن اللينك اتغيّر أو الطلب اتلغى. كلمنا على واتساب وهنبعتلك لينك جديد.</p>", 404);
