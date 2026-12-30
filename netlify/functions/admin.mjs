@@ -98,7 +98,7 @@ export default async (req) => {
     const links = [];
     const missing = [];
     for (const it of order.items) {
-      const head = await books.getMetadata(`${it.slug}.pdf`);
+      const head = await books.get(`${it.slug}.pdf`, { type: "arrayBuffer" });
       if (!head) { missing.push(it.slug); continue; }
       const t = token();
       await tokens.setJSON(`${t}.json`, {
