@@ -12,19 +12,16 @@
     "email": "",
     "founded": 2026
   },
-
   "pricing": {
     "single": 100,
     "additional": 50,
     "note": "الكتاب الأول 100 ج.م، وكل كتاب إضافي في نفس الطلب بـ50 ج.م."
   },
-
   "onlinePayment": {
     "enabled": false,
     "provider": null,
     "note": "مكان الدفع الإلكتروني (Paymob / Fawry) — يتفعّل من هنا لما يبقى جاهز."
   },
-
   "categories": [
     {
       "id": "tafsir",
@@ -57,7 +54,6 @@
       "desc": "كتب تلوين وأنشطة للأطفال: حروف وأرقام وحيوانات وأشكال."
     }
   ],
-
   "books": [
     {
       "slug": "qabl-alkhalq",
@@ -67,8 +63,16 @@
       "pages": 241,
       "price": 100,
       "cover": "covers/cover-qabl-alkhalq.jpg",
-      "flags": ["الكتاب الرئيسي"],
-      "tags": ["خلق", "القرآن", "تفسير", "فيلم وثائقي", "السماوات والأرض"],
+      "flags": [
+        "الكتاب الرئيسي"
+      ],
+      "tags": [
+        "خلق",
+        "القرآن",
+        "تفسير",
+        "فيلم وثائقي",
+        "السماوات والأرض"
+      ],
       "featured": true
     },
     {
@@ -80,7 +84,13 @@
       "price": 100,
       "cover": "covers/cover-english-steps.jpg",
       "flags": [],
-      "tags": ["إنجليزي", "لغة", "تعلم", "قواعد", "محادثة"],
+      "tags": [
+        "إنجليزي",
+        "لغة",
+        "تعلم",
+        "قواعد",
+        "محادثة"
+      ],
       "featured": true
     },
     {
@@ -92,7 +102,13 @@
       "price": 100,
       "cover": "covers/cover-python.jpg",
       "flags": [],
-      "tags": ["بايثون", "python", "برمجة", "كود", "مشاريع"],
+      "tags": [
+        "بايثون",
+        "python",
+        "برمجة",
+        "كود",
+        "مشاريع"
+      ],
       "featured": true
     },
     {
@@ -104,7 +120,13 @@
       "price": 100,
       "cover": "covers/cover-cpp.jpg",
       "flags": [],
-      "tags": ["سي بلس بلس", "cpp", "c++", "برمجة", "كود"],
+      "tags": [
+        "سي بلس بلس",
+        "cpp",
+        "c++",
+        "برمجة",
+        "كود"
+      ],
       "featured": false
     },
     {
@@ -116,7 +138,13 @@
       "price": 100,
       "cover": "covers/cover-zarf.jpg",
       "flags": [],
-      "tags": ["تلوين", "زخارف", "إسلامي", "هندسي", "للكبار"],
+      "tags": [
+        "تلوين",
+        "زخارف",
+        "إسلامي",
+        "هندسي",
+        "للكبار"
+      ],
       "featured": true
     },
     {
@@ -128,8 +156,70 @@
       "price": 100,
       "cover": "covers/cover-kids.jpg",
       "flags": [],
-      "tags": ["تلوين", "أطفال", "حروف", "أرقام", "حيوانات", "أشكال"],
+      "tags": [
+        "تلوين",
+        "أطفال",
+        "حروف",
+        "أرقام",
+        "حيوانات",
+        "أشكال"
+      ],
       "featured": true
+    },
+    {
+      "slug": "juz-30",
+      "title": "جزء عمّ — تفسير الجزء الثلاثين",
+      "line": "تفسير الجزء الثلاثين آية آية، من سلسلة تفسير القرآن الكريم.",
+      "category": "tafsir",
+      "pages": 1107,
+      "price": 100,
+      "cover": "covers/cover-juz-30.jpg",
+      "flags": [
+        "جديد"
+      ],
+      "tags": [
+        "تفسير",
+        "جزء عم",
+        "القرآن",
+        "الجزء الثلاثين"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "yaseen",
+      "title": "سورة يس — تفسير",
+      "line": "تفسير سورة يس آية آية، من سلسلة تفسير القرآن الكريم.",
+      "category": "tafsir",
+      "pages": 174,
+      "price": 100,
+      "cover": "covers/cover-yaseen.jpg",
+      "flags": [
+        "جديد"
+      ],
+      "tags": [
+        "تفسير",
+        "سورة يس",
+        "القرآن"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "hurufi",
+      "title": "حروفي ورسوماتي",
+      "line": "٢٨ حرفًا و٨٤ رسمة تلوين لتعليم الحروف العربية للأطفال.",
+      "category": "kids",
+      "pages": 118,
+      "price": 100,
+      "cover": "covers/cover-hurufi.jpg",
+      "flags": [
+        "جديد"
+      ],
+      "tags": [
+        "تلوين",
+        "أطفال",
+        "حروف عربية"
+      ],
+      "featured": false
     }
   ]
 }
